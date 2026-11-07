@@ -28,6 +28,7 @@ Motto: "Passion Without Motivation." --- Krishna
 
 I have always been an enthusiastic lifelong learner, and I am grateful that online resources allow me to learn wonderful materials.
 
+- [World History](https://www.youtube.com/playlist?list=PLBDA2E52FB1EF80C9) from [CrashCourse](https://www.youtube.com/@crashcourse/featured)
 - [18.06 Linear Algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) from MIT
 - [EE364 Convex Optimization I and II](https://web.stanford.edu/class/ee364a/) from Stanford
 - [ECE602 Introduction to Optimization](https://ece.uwaterloo.ca/~ece602/) from Uwaterloo
