@@ -47,4 +47,5 @@ I am also a big fan of open source. The repository below may be helpful if you a
 
 ### Awards
 
+- Special Merit Scholarships, 2026
 - NJUPT-Outstanding Student Innovation and Entrepreneurship Project, 2023. **(Top 1%)**
