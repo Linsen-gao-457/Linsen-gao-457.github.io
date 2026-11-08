@@ -45,8 +45,8 @@ I am also a big fan of open source. The repository below may be helpful if you a
 
 ### Awards
 
-- Special Merit Scholarships, 2027
-- Doctorate Admission Scholarship from University of Ottawa, 2027
-- International Doctoral Scholarship from University of Ottawa, 2027
-- NJUPT first-class scholarship, 2024. **(Top 5%)**
-- NJUPT-Outstanding Student Innovation and Entrepreneurship Project, 2023. **(Top 1%)**
+- Special Merit Scholarships, University of Ottawa, 2027 - 2028
+- Doctorate Admission Scholarship,University of Ottawa, 2027 - 2031
+- International Doctoral Scholarship, University of Ottawa, 2027 - 2032
+- first-class scholarship, NJUPT, 2024. **(Top 5%)**
+- Outstanding Student Innovation and Entrepreneurship Project, NJUPT, 2023. **(Top 1%)**
