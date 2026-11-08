@@ -20,7 +20,7 @@ I received my bachelor’s degree in Telecommunication Engineering from Nanjing 
 
 I am passionate about Machine Learning.
 
-People I admire: My parents, [Enrico Fermi](https://en.wikipedia.org/wiki/Enrico_Fermi), [Mu Xin](<https://en.wikipedia.org/wiki/Mu_Xin_(artist)>), and [Claude Shannon](https://en.wikipedia.org/wiki/Claude_Shannon).
+People I admire: My parents, [Enrico Fermi](https://en.wikipedia.org/wiki/Enrico_Fermi), [木心](<https://en.wikipedia.org/wiki/Mu_Xin_(artist)>), and [Claude Shannon](https://en.wikipedia.org/wiki/Claude_Shannon).
 
 ### Learning
 
