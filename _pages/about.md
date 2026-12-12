@@ -33,7 +33,7 @@ I have always been an enthusiastic lifelong learner, and I am grateful that onli
 
 I am also a big fan of open source. The repository below may be helpful if you are working with AI/ML.
 
-- [PRML Reproduction](https://github.com/Linsen-gao-457/PRML-Reproduction)
+- [PRML Reproduction](https://github.com/Linsen-gao-457/PRML-Reproduction).
 
 ### Intern
 
