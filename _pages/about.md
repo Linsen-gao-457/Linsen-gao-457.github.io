@@ -24,7 +24,6 @@ An academic curiosity: [Friedrich Leibniz](https://en.wikipedia.org/wiki/Friedri
 
 I have always been an enthusiastic lifelong learner, and I am grateful that online resources allow me to learn wonderful materials.
 
-- [18.06 Linear Algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) from MIT
 - [EE364 Convex Optimization I and II](https://web.stanford.edu/class/ee364a/) from Stanford
 - [ECE602 Introduction to Optimization](https://ece.uwaterloo.ca/~ece602/) from Uwaterloo
 - [CS680 Introduction to Machine Learning](https://cs.uwaterloo.ca/~y328yu/teaching/480/) from Uwaterloo
