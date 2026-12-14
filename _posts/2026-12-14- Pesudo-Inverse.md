@@ -1,3 +1,13 @@
+---
+title: "Moore–Penrose Pseudoinverse"
+date: 2026-11-30
+permalink: /posts/inverse/
+tags:
+  - Linear Algebra
+---
+
+Calculating the Moore–Penrose Pseudoinverse via SVD
+
 # Calculating the Moore–Penrose Pseudoinverse via SVD
 
 ## 1. Problem setup
