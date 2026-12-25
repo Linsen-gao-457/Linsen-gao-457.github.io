@@ -1,0 +1,453 @@
+/* ==========================================================================
+   ARCHIVE
+   ========================================================================== */
+
+.archive {
+  margin-bottom: 2em;
+
+  @include breakpoint($medium) {
+    @include span(12 of 12);
+  }
+
+  @include breakpoint($large) {
+    @include span(10 of 12 last);
+    @include prefix(0.5 of 12);
+  }
+
+  a {
+    text-decoration: underline;
+
+    &:hover {
+      text-decoration: underline;
+
+      img {
+        box-shadow: 0 0 10px rgba(#000, 0.25);
+      }
+    }
+  }
+}
+
+.blog-list {
+  max-width: 800px;
+
+  &__year {
+    margin: 1.5rem 0 0;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid #e6eaed;
+    color: #7a858c;
+    font-size: 0.85em;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  &__entry { padding: 1.3rem 0; }
+  &__entry + &__entry { border-top: 1px solid #f0f2f3; }
+
+  &__title {
+    margin: 0 0 0.4rem;
+    font-size: 1.1em;
+    line-height: 1.4;
+    font-weight: 600;
+
+    a {
+      color: #315e79;
+      text-decoration: none;
+      &:hover { color: #2386b0; text-decoration: underline; }
+      &:focus-visible { outline: 2px solid #2386b0; outline-offset: 3px; }
+    }
+  }
+
+  &__meta {
+    margin: 0 0 0.65rem;
+    color: #7c878e;
+    font-size: 0.7em;
+  }
+
+  &__excerpt {
+    margin: 0;
+    color: #58646c;
+    font-size: 0.85em;
+    line-height: 1.6;
+  }
+}
+
+.archive__subtitle {
+  margin: 1.414em 0 0;
+  padding-bottom: 0.5em;
+  font-size: $type-size-5;
+  color: mix(#fff, $gray, 25%);
+  border-bottom: 1px solid $border-color;
+
+  + .list__item .archive__item-title {
+    margin-top: 0.5em;
+  }
+}
+
+/* Research-area headings on the publications page. */
+.publication-section {
+  margin: 1.1em 0;
+
+  &:first-of-type {
+    margin-top: 0;
+  }
+}
+
+.publication-section__title {
+  cursor: pointer;
+  list-style: none;
+  display: inline-block;
+  margin: 0 0 0.35em;
+  padding: 0.05em 0.3em 0.05em 0.15em;
+  background-color: #e9e9e9;
+  color: #111;
+  font-family: $global-font-family;
+  font-size: $type-size-5;
+  font-weight: 700;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::before {
+    display: inline-block;
+    width: 1em;
+    content: "+";
+    text-align: center;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $link-color;
+    outline-offset: 2px;
+  }
+}
+
+.publication-section[open] > .publication-section__title::before {
+  content: "−";
+}
+
+.publication-section__subsections {
+  margin: 0.25em 0 0.5em 0.5em;
+}
+
+.publication-subsection {
+  margin: 0.4em 0;
+}
+
+.publication-subsection__title {
+  display: inline-block;
+  cursor: pointer;
+  list-style: none;
+  padding: 0.05em 0.3em;
+  background-color: #f2f2f2;
+  color: #333;
+  font-family: $global-font-family;
+  font-size: $type-size-6;
+  font-weight: 600;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::before {
+    display: inline-block;
+    width: 1em;
+    content: "+";
+    text-align: center;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $link-color;
+    outline-offset: 2px;
+  }
+}
+
+.publication-subsection[open] > .publication-subsection__title::before {
+  content: "−";
+}
+
+.publication-entry {
+  margin: 0 0 1.25em;
+  padding-left: 1em;
+  font-size: 0.875em;
+  line-height: 1.45;
+}
+
+.publication-entry__title,
+.publication-entry__authors,
+.publication-entry__meta {
+  margin: 0;
+}
+
+.note-entry {
+  margin-bottom: 0.4em;
+}
+
+.note-entry .publication-entry__title {
+  margin-bottom: 0;
+}
+
+.publication-entry__actions {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.45em;
+  margin-left: 0.35em;
+  vertical-align: baseline;
+}
+
+.publication-entry__title {
+  position: relative;
+}
+
+.publication-entry__bullet {
+  position: absolute;
+  left: -1em;
+  top: 0;
+}
+
+.publication-entry__title a {
+  min-width: 0;
+  font-weight: 500;
+}
+
+.publication-entry__slide,
+.publication-entry__slide:visited {
+  color: #d63384;
+}
+
+.publication-entry__code,
+.publication-entry__code:visited {
+  color: #111;
+}
+
+.publication-entry__bib {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: #1677c8;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.publication-entry__bib:focus-visible {
+  outline: 2px solid #1677c8;
+  outline-offset: 2px;
+}
+
+.publication-entry__bib-content {
+  pre {
+    margin: 0.35em 0 0;
+    padding: 0.75em;
+    overflow-x: auto;
+    background-color: #f5f5f5;
+    border: 1px solid $border-color;
+    font-size: $type-size-7;
+    line-height: 1.4;
+  }
+}
+
+.archive__item-title {
+  margin-bottom: 0.25em;
+  font-family: $sans-serif-narrow;
+
+  a + a {
+    opacity: 0.5;
+  }
+}
+
+/* remove border*/
+.page__content {
+
+  .archive__item-title {
+    margin-top: 1em;
+    border-bottom: none;
+  }
+}
+
+.archive__item-excerpt {
+  margin-top: 0;
+  font-size: $type-size-6;
+
+  & + p {
+    text-indent: 0;
+  }
+}
+
+.archive__item-teaser {
+  border-radius: $border-radius;
+  overflow: hidden;
+  img {
+    width: 100%;
+  }
+}
+
+.archive__item:hover {
+  .archive__item-teaser {
+    box-shadow: 0 0 10px rgba(#000, 0.25);
+  }
+
+  .archive__item-title {
+    text-decoration: underline;
+  }
+}
+
+
+/*
+   List view
+   ========================================================================== */
+
+.list__item {
+  @include breakpoint($medium) {
+    padding-right: $right-sidebar-width-narrow;
+  }
+
+  @include breakpoint($large) {
+    padding-right: $right-sidebar-width;
+  }
+
+  @include breakpoint($x-large) {
+    padding-right: $right-sidebar-width-wide;
+  }
+
+  .page__meta {
+    margin: 0 0 4px;
+  }
+}
+
+
+/*
+   Grid view
+   ========================================================================== */
+
+.grid__item {
+  margin-bottom: 2em;
+
+  .page__meta {
+    margin: 0 0 4px;
+  }
+
+  .archive__item-title {
+    margin-top: 0.5em;
+    font-size: $type-size-5;
+  }
+
+  .archive__item-excerpt {
+    display: none;
+  }
+
+  @include breakpoint($small) {
+    @include gallery(5 of 10);
+    .archive__item-teaser {
+      max-height: 200px;
+    }
+  }
+
+  @include breakpoint($medium) {
+    margin-left: 0; /* reset before mixin does its thing*/
+    margin-right: 0; /* reset before mixin does its thing*/
+    @include gallery(2.5 of 10);
+
+    .archive__item-teaser {
+      max-height: 120px;
+    }
+
+    .archive__item-excerpt {
+      display: block;
+      font-size: $type-size-6;
+    }
+  }
+}
+
+
+/*
+   Features
+   ========================================================================== */
+
+.feature__wrapper {
+  @include clearfix();
+  margin-bottom: 2em;
+  border-bottom: 1px solid $border-color;
+}
+
+.feature__item {
+  margin-bottom: 2em;
+  font-size: 1.25rem;
+
+  @include breakpoint($small) {
+    margin-bottom: 0;
+    @include gallery(4 of 12);
+
+    .feature__item-teaser {
+      max-height: 200px;
+      overflow: hidden;
+    }
+  }
+
+  &--left {
+    @include full();
+    font-size: 1.25rem;
+
+    .archive__item-teaser {
+      margin-bottom: 2em;
+    }
+
+    @include breakpoint($small) {
+      .archive__item-teaser {
+        @include span(5 of 12);
+      }
+
+      .archive__item-body {
+        @include span(7 of 12 last);
+        @include prefix(0.5 of 12);
+        @include suffix(1 of 12);
+      }
+    }
+  }
+
+  &--right {
+    @include full();
+    font-size: 1.25rem;
+
+    .archive__item-teaser {
+      margin-bottom: 2em;
+    }
+
+    @include breakpoint($small) {
+      text-align: right;
+
+      .archive__item-teaser {
+        @include span(5 of 12 rtl);
+      }
+
+      .archive__item-body {
+        @include span(7 of 12 last rtl);
+        @include prefix(0.5 of 12);
+        @include suffix(1 of 12);
+      }
+    }
+  }
+
+  &--center {
+    @include full();
+    font-size: 1.25rem;
+
+    .archive__item-teaser {
+      margin-bottom: 2em;
+    }
+
+    @include breakpoint($small) {
+      text-align: center;
+
+      .archive__item-teaser {
+        margin: 0 auto;
+        width: span(5 of 12);
+      }
+
+      .archive__item-body {
+        margin: 0 auto;
+        width: span(7 of 12);
+      }
+    }
+  }
+}

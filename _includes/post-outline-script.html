@@ -1,0 +1,57 @@
+{% comment %} Use only /* */ comments in this script: the live build joins it into one line. {% endcomment %}
+<script>
+  (function () {
+    var nav = document.querySelector(".post-outline");
+    var headings = Array.from(document.querySelectorAll(".page__content h2[id], .page__content h3[id]"));
+    if (!nav || headings.length < 2) return;
+
+    var details = nav.querySelector("details");
+    var list = nav.querySelector("ul");
+    var links = headings.map(function (heading) {
+      var item = document.createElement("li");
+      var link = document.createElement("a");
+      item.className = "post-outline__" + heading.tagName.toLowerCase();
+      link.href = "#" + heading.id;
+      link.textContent = heading.textContent;
+      item.appendChild(link);
+      list.appendChild(item);
+      return link;
+    });
+    nav.hidden = false;
+
+    /* Always open in the right column, collapsed above the text on small screens. */
+    /* Keep the width in sync with _sass/_post-outline.scss. */
+    var wide = window.matchMedia("(min-width: 1100px)");
+    function setOpen() {
+      details.open = wide.matches;
+      details.querySelector("summary").tabIndex = wide.matches ? -1 : 0;
+    }
+    wide.addEventListener("change", setOpen);
+    setOpen();
+
+    /* Sections near the end cannot reach the top of the window, so at the */
+    /* bottom of the page trust the last clicked link until the reader scrolls. */
+    var clicked = -1;
+    links.forEach(function (link, i) {
+      link.addEventListener("click", function () { clicked = i; highlight(); });
+    });
+    ["wheel", "touchmove", "keydown"].forEach(function (type) {
+      window.addEventListener(type, function () { clicked = -1; }, { passive: true });
+    });
+
+    function highlight() {
+      var current = 0;
+      headings.forEach(function (heading, i) {
+        if (heading.getBoundingClientRect().top <= 100) current = i;
+      });
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom && window.scrollY > 0) current = clicked >= 0 ? clicked : headings.length - 1;
+      links.forEach(function (link, i) {
+        if (i === current) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    window.addEventListener("scroll", highlight, { passive: true });
+    highlight();
+  })();
+</script>

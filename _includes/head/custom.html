@@ -1,0 +1,28 @@
+{% include base_path %}
+
+<!-- start custom head snippets -->
+
+<link rel="icon" href="{{ base_path }}/images/favicon.ico?v=pines5" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="{{ base_path }}/images/favicon.svg?v=pines5" sizes="any">
+<link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-96x96.png?v=pines5" sizes="96x96">
+<link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-32x32.png?v=pines5" sizes="32x32">
+<link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-16x16.png?v=pines5" sizes="16x16">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ base_path }}/images/apple-touch-icon.png?v=pines5">
+<link rel="manifest" href="{{ base_path }}/images/manifest.json?v=pines5">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css"/>
+
+
+<!-- Support for MatJax -->
+<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<!-- end custom head snippets -->

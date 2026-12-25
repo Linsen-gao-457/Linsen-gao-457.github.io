@@ -1,0 +1,101 @@
+---
+layout: archive
+title: "TILs"
+permalink: /tils/
+author_profile: true
+---
+
+{% assign tils = site.tils | sort: "date" | reverse %}
+{% assign all_tags = "" | split: "" %}
+{% for note in tils %}
+  {% if note.tags %}{% assign all_tags = all_tags | concat: note.tags %}{% endif %}
+{% endfor %}
+{% assign all_tags = all_tags | uniq | sort %}
+
+<p>Today I Learned: short notes on small things I figured out. You may also enjoy <a href="{{ '/blogs/' | relative_url }}">my blogs</a>.</p>
+
+<form class="til-search" role="search">
+  <input type="search" id="til-query" placeholder="Search {{ tils.size }} TIL{% if tils.size != 1 %}s{% endif %}" aria-label="Search TILs">
+  <button type="submit">Search</button>
+</form>
+
+{% if all_tags.size > 0 %}
+<p class="til-topics"><strong>Browse by topic:</strong>
+{% for tag in all_tags %}{% assign count = 0 %}{% for note in tils %}{% if note.tags contains tag %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}
+<span class="til-topic"><a href="#{{ tag | slugify }}" data-tag="{{ tag | slugify }}">{{ tag | escape }}</a> {{ count }}</span>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+{% endif %}
+
+<h2 id="til-heading" aria-live="polite">Recent TILs</h2>
+<p id="til-reset" hidden><a href="#">Show all TILs</a></p>
+
+{% for note in tils %}
+<article class="til-item" data-tags="{% for tag in note.tags %}{{ tag | slugify }} {% endfor %}" data-text="{{ note.title | append: ' ' | append: note.description | append: ' ' | append: note.content | strip_html | normalize_whitespace | downcase | escape }}">
+  <h3 class="til-title">
+    {% for tag in note.tags limit: 1 %}<a class="til-badge" href="#{{ tag | slugify }}">{{ tag | escape }}</a>{% endfor %}
+    <a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a>
+    <span class="til-date">- <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y-%m-%d" }}</time></span>
+  </h3>
+  <p>{{ note.description | default: note.excerpt | strip_html | normalize_whitespace | truncate: 240 | escape }}</p>
+</article>
+{% endfor %}
+<p id="til-empty"{% if tils.size > 0 %} hidden{% endif %}>No TILs found.</p>
+
+<style>
+  .til-search { display: flex; gap: 0.6em; max-width: 36em; margin: 0 0 1em; padding: 0; border: 0; background: none; box-shadow: none; }
+  .til-search input { flex: 1; min-width: 0; margin: 0; }
+  .til-search button { margin: 0; padding: 0.4em 1.2em; border: 0; border-radius: 4px; color: #fff; background: #2f6fd6; font: inherit; cursor: pointer; }
+  .til-search button:hover { background: #2459b0; }
+  .til-topics { line-height: 1.8; }
+  .til-topic { white-space: nowrap; }
+  .til-topics [aria-current] { font-weight: bold; }
+  .til-title { margin: 1.2em 0 0.4em; }
+  .til-date { white-space: nowrap; }
+  .til-item[hidden] { display: none; } /* the theme sets article { display: block } */
+  .til-item p { margin-bottom: 1em; }
+  a.til-badge { display: inline-block; margin-right: 0.3em; padding: 0.1em 0.4em; border: 1px solid #888; color: #222; background: #ddd; font-size: 0.7em; text-decoration: none; vertical-align: middle; }
+</style>
+
+{% comment %} Use only /* */ comments in this script: the live build joins it into one line. {% endcomment %}
+<script>
+  /* The topic lives in the URL (/tils/#docker), so filtered views can be shared. */
+  (function () {
+    var form = document.querySelector(".til-search");
+    var input = document.getElementById("til-query");
+    var heading = document.getElementById("til-heading");
+    var topics = Array.from(document.querySelectorAll(".til-topics a"));
+    var items = Array.from(document.querySelectorAll(".til-item"));
+
+    function update() {
+      var hash = decodeURIComponent(location.hash.slice(1));
+      var topic = topics.find(function (a) { return a.dataset.tag === hash; });
+      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      items.forEach(function (item) {
+        var match = (!topic || item.dataset.tags.split(" ").includes(hash)) &&
+          words.every(function (w) { return item.dataset.text.includes(w); });
+        item.hidden = !match;
+        if (match) shown += 1;
+      });
+      topics.forEach(function (a) {
+        if (a === topic) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+      heading.textContent = words.length ? "Search results" + (topic ? " in " + topic.textContent : "")
+        : topic ? "TILs about " + topic.textContent : "Recent TILs";
+      document.getElementById("til-reset").hidden = !topic && !words.length;
+      document.getElementById("til-empty").hidden = shown > 0;
+    }
+
+    form.addEventListener("submit", function (e) { e.preventDefault(); update(); });
+    input.addEventListener("input", update);
+    document.querySelector("#til-reset a").addEventListener("click", function (e) {
+      e.preventDefault();
+      input.value = "";
+      history.pushState(null, "", location.pathname);
+      update();
+    });
+    window.addEventListener("hashchange", update);
+    window.addEventListener("popstate", update);
+    update();
+  })();
+</script>
