@@ -10,8 +10,6 @@ redirect_from:
 
 {% include home-profile.html %}
 
-### About Me
-
 I am a PhD student in Electrical and Computer Engineering at the University of Ottawa, where I am supervised by Professor [Yongyi Mao](https://www.uottawa.ca/faculty-engineering/school-electrical-engineering-computer-science/directory/yongyi-mao). My research interests lie in machine learning.
 
 I received my bachelor’s degree in Telecommunication Engineering from Nanjing University of Posts and Telecommunications in 2024 and my master’s degree in Electrical and Computer Engineering from the University of Waterloo in 2026.
