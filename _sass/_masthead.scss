@@ -60,6 +60,13 @@
 
 .masthead .greedy-nav {
 
+  /* Line up with the text column: these match the empty columns that .page
+     and .archive leave on each side. */
+  @include breakpoint($large) {
+    margin-left: span(2.5 of 12 wide);
+    margin-right: span(2 of 12 wide);
+  }
+
   .visible-links {
     margin-left: auto;
 
