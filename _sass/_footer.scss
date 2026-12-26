@@ -15,20 +15,17 @@
   height: auto;
   /* sticky footer fix end */
   margin-top: 3em;
-  color: mix(#fff, $gray, 25%);
+  color: #737373;
   -webkit-animation: intro 0.3s both;
           animation: intro 0.3s both;
   -webkit-animation-delay: 0.45s;
           animation-delay: 0.45s;
-  background-color: $lighter-gray;
-  border-top: 1px solid $light-gray;
+  background-color: #fff;
 
   footer {
+    @include container;
     @include clearfix;
-    margin-left: auto;
-    margin-right: auto;
     margin-top: 1em;
-    max-width: 100%;
     padding: 0 1em 1em;
 
     @include breakpoint($x-large) {
@@ -54,8 +51,16 @@
 }
 
 .page__footer-copyright {
+  padding-top: 1.5em;
+  border-top: 1px solid #e6e6e6;
   font-family: $global-font-family;
-  font-size: $type-size-7;
+  font-size: $type-size-6;
+
+  /* Line up with the text column, like the masthead */
+  @include breakpoint($large) {
+    margin-left: span(2.5 of 12 wide);
+    margin-right: span(2 of 12 wide);
+  }
 }
 
 .page__footer-follow {
