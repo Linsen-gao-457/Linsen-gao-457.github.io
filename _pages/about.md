@@ -32,8 +32,6 @@ I am also a big fan of open source. The repository below may be helpful if you a
 
 - [PRML Reproduction](https://github.com/Linsen-gao-457/PRML-Reproduction).
 
-[![GitHub contributions](https://ghchart.rshah.org/Linsen-gao-457)](https://github.com/Linsen-gao-457)
-
 ### Intern
 
 - **2023/07 - 2023/09:** Software Engineering Intern at [ENN Group](https://www.ennenergy.com/en/).
