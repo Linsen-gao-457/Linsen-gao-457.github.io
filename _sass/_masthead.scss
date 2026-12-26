@@ -5,7 +5,6 @@
 .masthead {
   position: fixed;
   background: white;
-  border-bottom: 1px solid $border-color;
   height: $masthead-height;
   top: 0;
   width: 100%;
@@ -54,5 +53,64 @@
   &--lg {
     padding-right: 2em;
     font-weight: 700;
+  }
+}
+
+/* Site name on the left, page links on the right */
+
+.masthead .greedy-nav {
+
+  .visible-links {
+    margin-left: auto;
+
+    a {
+      margin: 0 0.5rem;
+      font-weight: 500;
+
+      @include breakpoint($small) {
+        margin: 0 1rem;
+      }
+    }
+
+    li:last-child a {
+      margin-right: 0;
+    }
+  }
+
+  /* leave room for the menu button when some links are folded into it */
+  button:not(.hidden) ~ .visible-links {
+    margin-right: 3.5rem;
+  }
+
+  /* The name is placed at the left edge. Its list item keeps a fixed width,
+     so the script that folds links still counts the space the name takes. */
+  .masthead__menu-item--lg {
+    min-width: 7.5rem;
+    padding-right: 0;
+
+    @include breakpoint($small) {
+      min-width: 9.5rem;
+    }
+
+    a {
+      position: absolute;
+      top: 0;
+      left: 0;
+      margin: 0;
+      padding: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 2.5rem;
+      color: #000;
+
+      @include breakpoint($small) {
+        font-size: 1.5rem;
+      }
+
+      &:before {
+        content: none;
+      }
+    }
   }
 }
